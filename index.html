@@ -692,6 +692,7 @@
       <button type="button" class="close-btn" id="mClose" aria-label="닫기">×</button>
     </div>
     <p id="mSummary" style="margin:0;font-size:15px;line-height:1.6;"></p>
+    <div id="mGallery" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;"></div>
     <ul class="proj-bullets" id="mBullets" style="color:var(--text);"></ul>
     <div class="tag-row" id="mTools"></div>
   </div>
@@ -713,7 +714,8 @@
         "공동주택 건설생산성 혁신을 위한 다용도 건설작업로봇 설계·통합관리 기획 참여(2024.12~2025.12)"
       ],
       tools: ["openBIM / IFC", "Unity", "RBIM", "AI Agent"],
-      thumb: "assets/proj_robot.jpg"
+      thumb: "assets/proj_robot.jpg",
+      gallery: ["assets/proj_robot.jpg", "assets/proj_unity.jpg", "assets/proj_robot_real.jpg"]
     },
     {
       id: "p2",
@@ -757,7 +759,8 @@
         "사용자 맞춤형 모듈러 주택·오피스 추천 시스템 플랫폼(2D/3D 뷰어·면적/스타일 매칭) 기획·UX/UI 개발"
       ],
       tools: ["Revit", "Roblox Studio", "3D Printing", "UX/UI"],
-      thumb: "assets/proj_modular.jpg"
+      thumb: "assets/proj_modular.jpg",
+      gallery: ["assets/proj_modular.jpg", "assets/proj_roblox.jpg"]
     },
     {
       id: "p5",
@@ -771,7 +774,8 @@
         "ContextCapture 항공사진 정합 및 MicroStation 활용 지형-IFC 매핑·성토/절토량 산출"
       ],
       tools: ["3D Printing", "ContextCapture", "MicroStation", "IFC"],
-      thumb: "assets/proj_drone.jpg"
+      thumb: "assets/proj_drone.jpg",
+      gallery: ["assets/proj_drone.jpg", "assets/proj_3dp.jpg"]
     },
     {
       id: "p6",
@@ -823,6 +827,10 @@
     document.getElementById("mTitle").textContent = p.title;
     document.getElementById("mMeta").textContent = `${p.period} · ${p.role}`;
     document.getElementById("mSummary").textContent = p.summary;
+    const imgs = p.gallery || (p.thumb ? [p.thumb] : []);
+    document.getElementById("mGallery").innerHTML = imgs.map(src =>
+      `<img src="${src}" alt="${p.title}" style="width:100%;height:170px;object-fit:cover;border-radius:10px;border:1px solid var(--hair);">`
+    ).join("");
     document.getElementById("mBullets").innerHTML = p.highlights.map(h => `<li>${h}</li>`).join("");
     document.getElementById("mTools").innerHTML = p.tools.map(t => `<span class="tag subtle">${t}</span>`).join("");
     modal.classList.add("open");
@@ -831,10 +839,10 @@
   document.getElementById("mClose").addEventListener("click", () => modal.classList.remove("open"));
   modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
-  document.querySelectorAll(".pill:not(.pub-pill)").forEach(btn => {
+  document.querySelectorAll(".pill[data-cat]").forEach(btn => {
     btn.addEventListener("click", () => {
       activeCat = btn.dataset.cat;
-      document.querySelectorAll(".pill:not(.pub-pill)").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".pill[data-cat]").forEach(b => b.classList.toggle("active", b === btn));
       render();
     });
   });
