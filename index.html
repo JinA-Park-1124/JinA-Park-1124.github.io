@@ -454,7 +454,8 @@
     <div class="nav-links">
       <a href="#skills">핵심 역량</a>
       <a href="#projects">프로젝트</a>
-      <a href="#education">학력 · 이력</a>
+      <a href="#education">경력 · 학력</a>
+      <a href="#publications">논문 · 특허</a>
     </div>
     <button type="button" class="btn btn-key" onclick="window.print()">PDF 저장 · 인쇄</button>
   </div>
@@ -568,7 +569,7 @@
         </div>
         <div class="edu-item">
           <div><strong>경희대학교 대학원 건축학과 · 석사 졸업</strong></div>
-          <span>석사</span>
+          <span>2021.09 ~ 2023.08</span>
         </div>
         <div class="edu-item">
           <div><strong>건양대학교 재난안전소방학과 · 학사 졸업</strong></div>
@@ -578,8 +579,15 @@
     </div>
 
     <div style="display:flex;flex-direction:column;gap:12px;">
-      <div class="sec-head"><h2 class="sec-title">자격</h2></div>
+      <div class="sec-head"><h2 class="sec-title">자격 · 특허</h2></div>
       <div class="card" style="gap:10px;flex:1;">
+        <div class="edu-item">
+          <div>
+            <strong>특허 등록 · 모듈러 주거공간 설계를 위한 유닛모듈 및 설계방법</strong>
+            <div style="font-size:13px;color:var(--quiet);margin-top:2px;">등록 10-2901819-0000 (출원 2022.12) · 발명자 김인한, 박진아, 송하용</div>
+          </div>
+          <span>2025.12</span>
+        </div>
         <div class="edu-item">
           <div>
             <strong>BIM Coordinator</strong>
@@ -597,6 +605,18 @@
       </div>
     </div>
   </section>
+
+  <!-- Publications -->
+  <div class="sec-head" id="publications">
+    <h2 class="sec-title">논문 · 학술발표</h2>
+    <div class="filter-row" role="tablist">
+      <button type="button" class="pill pub-pill active" data-pcat="all">전체 (21)</button>
+      <button type="button" class="pill pub-pill" data-pcat="KCI">KCI 학술지 (7)</button>
+      <button type="button" class="pill pub-pill" data-pcat="CONF">학술발표 (10)</button>
+      <button type="button" class="pill pub-pill" data-pcat="ETC">학위·기고 (4)</button>
+    </div>
+  </div>
+  <section class="card" id="pubList" style="gap:10px;"></section>
 
   <footer>
     © 박진아 · 문의 <a href="mailto:aitang1@naver.com" style="color:var(--quiet);">aitang1@naver.com</a>
@@ -693,15 +713,67 @@
   document.getElementById("mClose").addEventListener("click", () => modal.classList.remove("open"));
   modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
 
-  document.querySelectorAll(".pill").forEach(btn => {
+  document.querySelectorAll(".pill:not(.pub-pill)").forEach(btn => {
     btn.addEventListener("click", () => {
       activeCat = btn.dataset.cat;
-      document.querySelectorAll(".pill").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".pill:not(.pub-pill)").forEach(b => b.classList.toggle("active", b === btn));
       render();
     });
   });
 
+  const PUBS = [
+    { cat: "KCI", badge: "KCI · 제1저자", date: "2026.09", title: "로봇 친화형 건축물 인증체계 평가를 위한 건축환경 구성요소 도출", meta: "한국CDE학회 논문집 31(3), pp.278-292 · 박진아, 강병철, 김하영, 박소현", url: "https://doi.org/10.7315/cde.2026.278" },
+    { cat: "KCI", badge: "KCI · 제1저자", date: "2026.06", title: "로봇 친화형 건축물 구현을 위한 공간 중심 BIM 정보 구조 제안", meta: "한국CDE학회 논문집 31(2), pp.172-184 · 박진아, 김하영, 박소현", url: "https://doi.org/10.7315/cde.2026.172" },
+    { cat: "KCI", badge: "KCI · 제1저자", date: "2025.09", title: "제조화 건축물 내역 자동화를 위한 BIM 기반 정보 프레임워크 연구", meta: "한국CDE학회 논문집 30(3), pp.356-370 · 박진아, 박소현, 김인한", url: "https://doi.org/10.7315/cde.2025.356" },
+    { cat: "KCI", badge: "KCI · 공동저자", date: "2024.12", title: "DfMA 표준모듈을 활용한 BIM 기반 모듈러 건축물 비용산출 최적화 방안", meta: "한국CDE학회 논문집 29(4), pp.448-461 · 김지영, 박진아, 박소현", url: "https://doi.org/10.7315/cde.2024.448" },
+    { cat: "KCI", badge: "KCI · 제1저자", date: "2023.12", title: "공항시설물 모듈러 공법 적용을 위한 SPMT 운송장비 활용방안 연구", meta: "한국CDE학회 논문집 28(4), pp.454-465 · 박진아, 김인한, 최중식", url: "https://doi.org/10.7315/cde.2023.454" },
+    { cat: "KCI", badge: "KCI · 공동저자", date: "2023.12", title: "설계 자동화를 위한 소규모 근린생활시설에서의 OSC 기술을 도입한 설계 조건 분석 기초연구", meta: "한국CDE학회 논문집 28(4), pp.345-356 · 김인한, 박진아, 송하용, 최중식", url: "https://doi.org/10.7315/cde.2023.345" },
+    { cat: "KCI", badge: "KCI · 공동저자", date: "2022.12", title: "주거공간의 유닛 모듈 조합 방법을 이용한 설계개선방안 연구", meta: "한국CDE학회 논문집 27(4), pp.414-424 · 김인한, 박진아, 진주완, 최중식", url: "https://doi.org/10.7315/cde.2022.414" },
+
+    { cat: "CONF", badge: "국제학술대회", date: "2025.11", title: "A Comparative Analysis of Manual and Automated Cost Estimation Methods in BIM Workflows", meta: "ICCEPM 2025 (Jeju), pp.51-58 · Syed Haseeb Shah, JinA Park, Inhan Kim", url: "https://doi.org/10.6106/ICCEPM.2025.0051" },
+    { cat: "CONF", badge: "국내학술 · 제1저자", date: "2023 동계", title: "모듈러주택에서의 BIM 객체작성 기초연구", meta: "한국CDE학회 2023 동계학술대회, pp.10-12 · 박진아, 김지영, 조찬원, 김인한" },
+    { cat: "CONF", badge: "국내학술 · 공동", date: "2023 동계", title: "웹기반 설계 적법성 평가 기술을 위한 개발 프로세스 제안", meta: "한국CDE학회 2023 동계학술대회, pp.197-198 · 김인한, 사디크, 박진아, 이세진" },
+    { cat: "CONF", badge: "국내학술 · 공동", date: "2022 동계", title: "모듈러 주택에서의 BIM도입을 위한 모델링 가이드 제안", meta: "한국CDE학회 2022 동계학술대회, pp.107-109 · 김인한, 박진아, 김형수, 이세진, 최은영" },
+    { cat: "CONF", badge: "국내학술 · 공동", date: "2022 하계", title: "소규모건축을 대상으로 한 설계자동화 기반의 현장 기술 적용", meta: "한국CDE학회 2022 하계학술대회, pp.138-141 · 김인한, 박진아, 이호준" },
+    { cat: "CONF", badge: "국내학술 · 공동", date: "2022 하계", title: "설계 적합성 평가를 위한 설계 요구 문장 다중 레이블 분류", meta: "한국CDE학회 2022 하계학술대회, pp.114-117 · 김인한, 이세진, 김지영, 이아진, 사디크, 박진아" },
+    { cat: "CONF", badge: "국내학술 · 공동", date: "2022 하계", title: "DfMA 기반의 건축물 시작품을 위한 3D 프린팅 제작 매뉴얼 제안", meta: "한국CDE학회 2022 하계학술대회, pp.45-47 · 김인한, 박진아, 사디크, 정유진" },
+    { cat: "CONF", badge: "국내학술 · 공동", date: "2021.11", title: "개방형BIM기반 장애인 등의 출입이 가능한 출입구의 활동공간 법규 자동 검토를 위한 알고리즘 개발", meta: "한국건설관리학회(KICEM) 2021 정기학술발표대회, pp.163-164 · 이세진, 김지영, 이아진, 박진아, 김인한, 최중식" },
+    { cat: "CONF", badge: "국내학술 · 공동", date: "2021.11", title: "BIM기반 승강기 설치기준 자동 검토를 위한 승강기 객체 작성 방안 연구", meta: "한국건설관리학회(KICEM) 2021 정기학술발표대회, pp.141-142 · 김지영, 이세진, 이아진, 박진아, 김인한, 최중식" },
+    { cat: "CONF", badge: "국내학술 · 공동", date: "2021.11", title: "BIM기반 장애인이 사용할 수 있는 화장실 검토 방안 제시", meta: "한국건설관리학회(KICEM) 2021 정기학술발표대회, pp.189-190 · 이아진, 이세진, 김지영, 박진아, 김인한, 최중식" },
+
+    { cat: "ETC", badge: "석사학위논문", date: "2023.08", title: "대규모 시설에서의 SPMT를 활용한 DfMA 실증 시나리오 제안: 공항프로젝트를 중심으로", meta: "경희대학교 대학원 건축학과 · 지도교수 김인한", url: "http://www.dcollection.net/handler/khu/200000689805" },
+    { cat: "ETC", badge: "The BIM 제34호", date: "2026.06", title: "안전관점에서의 로봇 친화형 건축물 인증평가 항목 도출 연구", meta: "빌딩스마트협회 · 박진아, 강병철, 김하영" },
+    { cat: "ETC", badge: "The BIM 제34호", date: "2026.06", title: "로봇 친화형 건축물 구현을 위한 RBIM 기반 BIM 정보체계 구축 방향", meta: "빌딩스마트협회 · 김하영, 박진아, 박소현" },
+    { cat: "ETC", badge: "The BIM 제32호", date: "2025.11", title: "인공지능 기반의 건축설계 자동화 기술개발 정부 R&D 'AIBIM 연구단 5차년도 플랫폼 적용 실증테스트'", meta: "빌딩스마트협회 · 조찬원, 박진아, 정유진" }
+  ];
+
+  const pubListEl = document.getElementById("pubList");
+  let activePubCat = "all";
+  function renderPubs() {
+    const list = activePubCat === "all" ? PUBS : PUBS.filter(x => x.cat === activePubCat);
+    pubListEl.innerHTML = list.map(p => `
+      <div class="edu-item" style="align-items:center;">
+        <div style="flex:1;min-width:220px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+            <span class="proj-cat" style="font-size:11px;font-weight:700;">${p.badge}</span>
+            <span style="font-size:12px;color:var(--faint);">${p.date}</span>
+          </div>
+          <strong>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${p.title} ↗</a>` : p.title}</strong>
+          <div style="font-size:13px;color:var(--quiet);margin-top:2px;">${p.meta}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+  document.querySelectorAll(".pub-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activePubCat = btn.dataset.pcat;
+      document.querySelectorAll(".pub-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderPubs();
+    });
+  });
+
   render();
+  renderPubs();
 })();
 </script>
 </body>
