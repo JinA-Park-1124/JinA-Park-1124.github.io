@@ -197,6 +197,58 @@
     gap: 4px;
     flex: 1;
     justify-content: center;
+    box-shadow: 0 2px 10px rgb(15 23 42 / .03);
+  }
+  .hero-dark {
+    background: #141A24;
+    color: #FFFFFF;
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 12px 32px rgb(15 23 42 / .12);
+  }
+  .hero-dark .hero-badge {
+    background: rgb(49 130 246 / .2);
+    color: #7DB4FF;
+  }
+  .hero-dark .hero-desc {
+    color: #B8C2D1;
+  }
+  .timeline {
+    position: relative;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--fill);
+  }
+  .tl-item {
+    position: relative;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--accent);
+    border: 2px solid var(--card);
+  }
+  .tl-item.past::before {
+    background: var(--faint);
   }
   .stat-label {
     font-size: 12px;
@@ -464,15 +516,15 @@
 <main class="wrap" id="top">
   <!-- Hero -->
   <section class="hero-grid">
-    <div class="card" style="justify-content:space-between;">
+    <div class="hero-dark">
       <div style="display:flex;flex-direction:column;gap:12px;">
-        <span class="hero-badge">BIM · 스마트건설 · 모듈러 건설</span>
-        <h1 class="hero-title">박진아<br><span style="color:var(--quiet);font-size:22px;font-weight:600;">사단법인 빌딩스마트협회 선임연구원 · 건축학 박사 수료</span></h1>
+        <span class="hero-badge" style="align-self:flex-start;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;">BIM · 스마트건설 · 모듈러 건설</span>
+        <h1 class="hero-title" style="color:#fff;">박진아<br><span style="color:#9AA5B4;font-size:19px;font-weight:500;">사단법인 빌딩스마트협회 선임연구원 · 건축학 박사 수료</span></h1>
         <p class="hero-desc">경희대학교 건축학과 석사 졸업 및 박사 수료 후, 현재 사단법인 빌딩스마트협회 선임연구원으로 재직하며 BIM·openBIM 표준, 스마트건설 및 모듈러(OSC) 실무 연구를 수행하고 있습니다.</p>
       </div>
       <div class="hero-actions">
         <a class="btn btn-accent" href="mailto:aitang1@naver.com">aitang1@naver.com</a>
-        <a class="btn" href="#projects">프로젝트 보기</a>
+        <a class="btn" style="background:rgb(255 255 255 / .1);color:#fff;" href="#projects">프로젝트 보기</a>
       </div>
     </div>
 
@@ -497,24 +549,24 @@
 
   <!-- KPI Strip -->
   <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
-    <div class="stat-card" style="padding:18px 20px;">
-      <span class="stat-label">KCI 학술지</span>
-      <strong class="stat-val" style="font-size:24px;color:var(--brand);">7편</strong>
+    <div class="stat-card" style="padding:20px;background:var(--accent-soft);">
+      <span class="stat-label" style="color:var(--accent);">KCI 학술지</span>
+      <strong class="stat-val" style="font-size:26px;color:var(--accent);">7편</strong>
       <span class="stat-sub">제1저자 4 · 보조저자 3 (SCIE 0)</span>
     </div>
-    <div class="stat-card" style="padding:18px 20px;">
+    <div class="stat-card" style="padding:20px;">
       <span class="stat-label">학술발표 · 기고</span>
-      <strong class="stat-val" style="font-size:24px;">14편</strong>
+      <strong class="stat-val" style="font-size:26px;">14편</strong>
       <span class="stat-sub">학술대회 10 · 기고/특집기사 4</span>
     </div>
-    <div class="stat-card" style="padding:18px 20px;">
+    <div class="stat-card" style="padding:20px;">
       <span class="stat-label">특허 · 수상</span>
-      <strong class="stat-val" style="font-size:24px;">등록 1 · 수상 1</strong>
+      <strong class="stat-val" style="font-size:26px;">등록 1 · 수상 1</strong>
       <span class="stat-sub">출원 1 · 등록 1 · CDE 우수논문상</span>
     </div>
-    <div class="stat-card" style="padding:18px 20px;">
+    <div class="stat-card" style="padding:20px;">
       <span class="stat-label">국가 R&amp;D · 현장</span>
-      <strong class="stat-val" style="font-size:24px;">6건</strong>
+      <strong class="stat-val" style="font-size:26px;">6건</strong>
       <span class="stat-sub">로봇친화형 · AIBIM · 모듈러 · 반도체</span>
     </div>
   </section>
@@ -564,23 +616,31 @@
 
   <!-- Career / Education / Certifications (Separated) -->
   <div class="sec-head" id="education">
-    <h2 class="sec-title">경력</h2>
+    <h2 class="sec-title">경력 타임라인</h2>
   </div>
-  <section class="card" style="gap:10px;">
-    <div class="edu-item">
-      <div>
-        <strong>사단법인 빌딩스마트협회 · 선임연구원</strong>
-        <div style="font-size:13px;color:var(--quiet);margin-top:2px;">BIM · openBIM 표준 및 스마트건설 연구</div>
+  <section class="card">
+    <div class="timeline">
+      <div class="tl-item">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;">
+          <strong>사단법인 빌딩스마트협회 · 선임연구원</strong>
+          <span style="font-size:13px;color:var(--accent);font-weight:700;">2024.07 ~ 재직중</span>
+        </div>
+        <div style="font-size:13px;color:var(--quiet);margin-top:2px;">기술연구소 · BIM/openBIM 표준, 로봇 친화형 건축물 및 스마트건설 국가 R&amp;D 수행</div>
       </div>
-      <span>2024.07 ~ 재직중</span>
-    </div>
-    <div class="edu-item">
-      <div><strong>㈜다함아이비씨 · 주임연구원</strong></div>
-      <span>2023.12 ~ 2024.06</span>
-    </div>
-    <div class="edu-item">
-      <div><strong>㈜프리콘스코리아 · 사원</strong></div>
-      <span>2019.07 ~ 2020.10</span>
+      <div class="tl-item past">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;">
+          <strong>㈜다함아이비씨 · 주임연구원</strong>
+          <span style="font-size:13px;color:var(--faint);">2023.12 ~ 2024.06</span>
+        </div>
+        <div style="font-size:13px;color:var(--quiet);margin-top:2px;">창업성장기술개발사업(디딤돌) · 초기창업패키지 등 기술개발 참여</div>
+      </div>
+      <div class="tl-item past">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;">
+          <strong>㈜프리콘스코리아 · 사원</strong>
+          <span style="font-size:13px;color:var(--faint);">2019.07 ~ 2020.10</span>
+        </div>
+        <div style="font-size:13px;color:var(--quiet);margin-top:2px;">SK Hynix M16 · 삼성전자 동탄/평택 반도체 현장 3D·5D BIM 및 포인트클라우드 역설계</div>
+      </div>
     </div>
   </section>
 
@@ -827,7 +887,7 @@
       const card = document.createElement("article");
       card.className = "proj-card";
       card.innerHTML = `
-        <div class="proj-thumb" style="padding:0;overflow:hidden;background:#F2F4F6;">
+        <div class="proj-thumb" style="padding:0;overflow:hidden;background:#F2F4F6;height:190px;border-radius:12px;">
           <img src="${p.thumb}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;display:block;">
         </div>
         <div class="proj-meta">
@@ -835,8 +895,7 @@
           <span>${p.period}</span>
         </div>
         <h3 class="proj-title">${p.title}</h3>
-        <p class="proj-role">${p.role}</p>
-        <ul class="proj-bullets">${p.highlights.slice(0, 2).map(h => `<li>${h}</li>`).join("")}</ul>
+        <p class="proj-role" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${p.summary}</p>
         <div class="tag-row">${p.tools.map(t => `<span class="tag subtle">${t}</span>`).join("")}</div>
       `;
       card.addEventListener("click", () => openModal(p));
@@ -898,6 +957,7 @@
   const pubListEl = document.getElementById("pubList");
   let activePubPeriod = "all";
   let activePubCat = "all";
+  let pubExpanded = false;
   function renderPubs() {
     const list = PUBS.filter(x =>
       (activePubPeriod === "all" || x.period === activePubPeriod) &&
@@ -907,7 +967,9 @@
       pubListEl.innerHTML = `<p style="margin:0;font-size:13px;color:var(--quiet);">해당 조건에 맞는 실적이 없어요.</p>`;
       return;
     }
-    pubListEl.innerHTML = list.map(p => {
+    const showAll = pubExpanded || activePubPeriod !== "all" || activePubCat !== "all" || list.length <= 5;
+    const shown = showAll ? list : list.slice(0, 5);
+    const itemsHtml = shown.map(p => {
       let badgeStyle = "background:#F2F4F6;color:#4E5968;";
       if (p.badge.includes("우수논문상")) badgeStyle = "background:#FEF3C7;color:#B45309;";
       else if (p.badge.includes("제1저자") || p.badge.includes("단독")) badgeStyle = "background:#E8F3FF;color:#1B64DA;";
@@ -924,6 +986,14 @@
       </div>
     `;
     }).join("");
+    const toggleHtml = list.length > 5 && activePubPeriod === "all" && activePubCat === "all"
+      ? `<button type="button" id="pubMoreBtn" class="btn" style="width:100%;margin-top:4px;justify-content:center;">${pubExpanded ? "최근 5편만 보기 ▲" : `전체 ${list.length}편 모두 보기 (${list.length - 5}편 더보기) ▼`}</button>`
+      : "";
+    pubListEl.innerHTML = itemsHtml + toggleHtml;
+    const moreBtn = document.getElementById("pubMoreBtn");
+    if (moreBtn) {
+      moreBtn.addEventListener("click", () => { pubExpanded = !pubExpanded; renderPubs(); });
+    }
   }
   document.querySelectorAll(".period-pill").forEach(btn => {
     btn.addEventListener("click", () => {
