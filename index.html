@@ -495,6 +495,30 @@
     </div>
   </section>
 
+  <!-- KPI Strip -->
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+    <div class="stat-card" style="padding:18px 20px;">
+      <span class="stat-label">KCI 학술지</span>
+      <strong class="stat-val" style="font-size:24px;color:var(--brand);">7편</strong>
+      <span class="stat-sub">제1저자 4 · 보조저자 3 (SCIE 0)</span>
+    </div>
+    <div class="stat-card" style="padding:18px 20px;">
+      <span class="stat-label">학술발표 · 기고</span>
+      <strong class="stat-val" style="font-size:24px;">14편</strong>
+      <span class="stat-sub">학술대회 10 · 기고/특집기사 4</span>
+    </div>
+    <div class="stat-card" style="padding:18px 20px;">
+      <span class="stat-label">특허 · 수상</span>
+      <strong class="stat-val" style="font-size:24px;">등록 1 · 수상 1</strong>
+      <span class="stat-sub">출원 1 · 등록 1 · CDE 우수논문상</span>
+    </div>
+    <div class="stat-card" style="padding:18px 20px;">
+      <span class="stat-label">국가 R&amp;D · 현장</span>
+      <strong class="stat-val" style="font-size:24px;">6건</strong>
+      <span class="stat-sub">로봇친화형 · AIBIM · 모듈러 · 반도체</span>
+    </div>
+  </section>
+
   <!-- Skills -->
   <div class="sec-head" id="skills">
     <h2 class="sec-title">핵심 역량 · 툴</h2>
@@ -689,7 +713,7 @@
         "공동주택 건설생산성 혁신을 위한 다용도 건설작업로봇 설계·통합관리 기획 참여(2024.12~2025.12)"
       ],
       tools: ["openBIM / IFC", "Unity", "RBIM", "AI Agent"],
-      thumbLabel: "로봇 친화형 건축물 · Unity 시뮬레이션"
+      thumb: "assets/proj_robot.jpg"
     },
     {
       id: "p2",
@@ -704,7 +728,7 @@
         "AIBIM 연구단 5차년도 플랫폼 실증테스트 및 The BIM 제32호 성과 기고"
       ],
       tools: ["IFC / openBIM", "Assess-Lite", "Solibri", "Python"],
-      thumbLabel: "AIBIM · 인허가 법규 자동검토"
+      thumb: "assets/proj_aibim.jpg"
     },
     {
       id: "p3",
@@ -718,7 +742,7 @@
         "정보통신설비 3차원 데이터 모델링 표준 속성 체계 정립"
       ],
       tools: ["Revit", "Revit API", "BIM 라이브러리", "시뮬레이션"],
-      thumbLabel: "정보통신설비 · 무선 음영 분석"
+      thumb: "assets/proj_ict.jpg"
     },
     {
       id: "p4",
@@ -733,7 +757,7 @@
         "사용자 맞춤형 모듈러 주택·오피스 추천 시스템 플랫폼(2D/3D 뷰어·면적/스타일 매칭) 기획·UX/UI 개발"
       ],
       tools: ["Revit", "Roblox Studio", "3D Printing", "UX/UI"],
-      thumbLabel: "모듈러 오피스 · 로블록스 · 추천 플랫폼"
+      thumb: "assets/proj_modular.jpg"
     },
     {
       id: "p5",
@@ -747,7 +771,7 @@
         "ContextCapture 항공사진 정합 및 MicroStation 활용 지형-IFC 매핑·성토/절토량 산출"
       ],
       tools: ["3D Printing", "ContextCapture", "MicroStation", "IFC"],
-      thumbLabel: "3D프린팅 시작품 · 드론 측량 IFC 배치"
+      thumb: "assets/proj_drone.jpg"
     },
     {
       id: "p6",
@@ -762,7 +786,7 @@
         "2020.09 삼성전자 평택 캠퍼스 설비 BIM팀 — 포인트 클라우드 역설계 및 정합성 확인"
       ],
       tools: ["Revit", "Navisworks", "Point Cloud", "5D BIM"],
-      thumbLabel: "SK Hynix · 삼성전자 반도체 BIM"
+      thumb: "assets/proj_fab.jpg"
     }
   ];
 
@@ -777,7 +801,9 @@
       const card = document.createElement("article");
       card.className = "proj-card";
       card.innerHTML = `
-        <div class="proj-thumb">${p.thumbLabel}</div>
+        <div class="proj-thumb" style="padding:0;overflow:hidden;background:#F2F4F6;">
+          <img src="${p.thumb}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
         <div class="proj-meta">
           <span class="proj-cat">${p.category}</span>
           <span>${p.period}</span>
@@ -851,18 +877,23 @@
       pubListEl.innerHTML = `<p style="margin:0;font-size:13px;color:var(--quiet);">해당 조건에 맞는 실적이 없어요.</p>`;
       return;
     }
-    pubListEl.innerHTML = list.map(p => `
+    pubListEl.innerHTML = list.map(p => {
+      let badgeStyle = "background:#F2F4F6;color:#4E5968;";
+      if (p.badge.includes("우수논문상")) badgeStyle = "background:#FEF3C7;color:#B45309;";
+      else if (p.badge.includes("제1저자") || p.badge.includes("단독")) badgeStyle = "background:#E8F3FF;color:#1B64DA;";
+      return `
       <div class="edu-item" style="align-items:center;">
         <div style="flex:1;min-width:220px;">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-            <span class="proj-cat" style="font-size:11px;font-weight:700;">${p.badge}</span>
+            <span class="proj-cat" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;${badgeStyle}">${p.badge}</span>
             <span style="font-size:12px;color:var(--faint);">${p.date}</span>
           </div>
           <strong>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${p.title} ↗</a>` : p.title}</strong>
           <div style="font-size:13px;color:var(--quiet);margin-top:2px;">${p.meta}</div>
         </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   }
   document.querySelectorAll(".period-pill").forEach(btn => {
     btn.addEventListener("click", () => {
