@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>박진아 · BIM 포트폴리오</title>
+<meta name="description" content="박진아 — BIM · 스마트건설 · 모듈러 건설 포트폴리오">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --line: #ECEEF1;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #191F28;
+    --on-key: #FFFFFF;
+    --accent: #3182F6;
+    --shadow: 0 1px 2px rgb(0 0 0 / .03);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: #24272E;
+      --line: #2C3038;
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --accent: #5B9BFF;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, "Pretendard Variable", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 28px 16px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-key { background: var(--key); color: var(--on-key); }
+  .btn svg { width: 18px; height: 18px; }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .card-sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--quiet);
+  }
+
+  .hero { gap: 12px; padding: 28px 22px; }
+  .hero-name {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .hero-role {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .hero-intro {
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .pill svg { width: 16px; height: 16px; color: var(--quiet); }
+
+  .about {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+  .about + .about { margin-top: 2px; }
+
+  .edu-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    background: var(--fill);
+    border-radius: 14px;
+  }
+  .edu-item strong { font-size: 15px; font-weight: 600; }
+  .edu-item span { font-size: 13px; color: var(--quiet); }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--fill);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .proj-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .proj {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .proj-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--fill);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .period { font-size: 13px; color: var(--faint); }
+  .proj-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+  .proj-summary {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--quiet);
+  }
+  .kv {
+    display: flex;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .kv dt {
+    flex: 0 0 54px;
+    color: var(--faint);
+    font-weight: 600;
+  }
+  .kv dd { margin: 0; flex: 1; }
+  .bullets {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tools span {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--quiet);
+    background: var(--fill);
+    border-radius: 8px;
+    padding: 4px 9px;
+  }
+  .note {
+    margin: 2px 2px 0;
+    font-size: 12px;
+    color: var(--faint);
+    text-align: center;
+  }
+  footer {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--faint);
+  }
+
+  @media (min-width: 700px) {
+    .wrap { padding: 40px 24px 64px; gap: 14px; }
+    .hero { padding: 34px 30px; }
+    .hero-name { font-size: 36px; }
+    .card, .proj { padding: 26px 28px; }
+  }
+
+  @media print {
+    :root {
+      --ground: #FFFFFF;
+      --card: #FFFFFF;
+      --panel: #F7F8FA;
+    }
+    body { background: #FFFFFF; color: #111214; }
+    .wrap { max-width: none; padding: 0; gap: 10px; }
+    .no-print { display: none !important; }
+    .card, .proj {
+      box-shadow: none;
+      border: 1px solid #E5E7EB;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .hero-name { font-size: 30px; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar no-print">
+    <button type="button" class="btn btn-key" onclick="window.print()" aria-label="PDF 저장 또는 인쇄">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+      <span>PDF 저장 · 인쇄</span>
+    </button>
+  </div>
+
+  <header class="card hero">
+    <h1 class="hero-name">박진아</h1>
+    <p class="hero-role">BIM · 스마트건설 · 모듈러 건설</p>
+    <p class="hero-intro">석사 과정에서 BIM 기반 설계·시공 정보 통합과 모듈러 건설(OSC) 자동화를 연구했습니다. 데이터 표준(IFC)과 실무 프로세스를 연결해 현장에서 바로 쓰이는 디지털 건설 솔루션을 만듭니다.</p>
+    <div class="contact-row">
+      <a class="pill" href="mailto:aitang1@naver.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span>aitang1@naver.com</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="card-head"><h2 class="card-title">소개</h2></div>
+    <p class="about">설계 정보를 시공과 유지관리 단계까지 끊김 없이 이어주는 실무형 엔지니어를 지향합니다. BIM 모델링부터 데이터 자동화, 모듈러 OSC 공정 연계까지 건설 디지털 전환의 전 과정을 경험했습니다.</p>
+    <p class="about">공종 간 정보 누락과 반복적인 물량 산출 업무를 줄이기 위해 표준 속성 체계와 자동화 스크립트를 직접 구축했고, 연구실 및 산학 프로젝트 구성원들과 주기적으로 모델을 검증하며 실행 가능한 기준을 정립했습니다.</p>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2 class="card-title">학력</h2></div>
+    <div class="edu-item">
+      <strong>석사 졸업 · BIM · 스마트건설 · 모듈러 건설</strong>
+      <span>BIM 기반 설계·시공 정보 통합 및 모듈러 건설(OSC) 자동화 연구</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2 class="card-title">보유 기술 · 툴</h2></div>
+    <ul class="chips">
+      <li>Revit</li>
+      <li>Dynamo</li>
+      <li>Navisworks</li>
+      <li>IFC / openBIM</li>
+      <li>모듈러 OSC</li>
+      <li>Python</li>
+      <li>AutoCAD</li>
+      <li>디지털 트윈</li>
+    </ul>
+  </section>
+
+  <h2 class="card-title" style="padding: 10px 4px 0;">프로젝트</h2>
+  <div class="proj-list">
+
+    <article class="proj">
+      <div class="proj-meta">
+        <span class="tag">석사 연구</span>
+        <span class="period">2025.03 – 2026.02</span>
+      </div>
+      <h3 class="proj-title">모듈러 건축 BIM 기반 부재 물량 · 공정 연계 자동화</h3>
+      <p class="proj-summary">모듈러 건축 표준 부재의 물량 산출과 공정 연계를 BIM 기반으로 자동화한 연구</p>
+      <dl class="kv">
+        <dt>역할</dt>
+        <dd>주연구자 · BIM 모델링 및 자동화 로직 설계</dd>
+      </dl>
+      <ul class="bullets">
+        <li>모듈러 표준 접합부·패널 패밀리 라이브러리 구축 및 속성 체계 정의</li>
+        <li>Dynamo를 활용한 부재별 물량 자동 집계 및 공정표 매핑</li>
+        <li>설계 변경 시 재산출 소요 시간 단축 및 오류 검토 자동화</li>
+      </ul>
+      <div class="tools">
+        <span>Revit</span><span>Dynamo</span><span>IFC</span><span>Python</span>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-meta">
+        <span class="tag">산학 과제</span>
+        <span class="period">2024.09 – 2025.02</span>
+      </div>
+      <h3 class="proj-title">스마트건설 현장 데이터 연계 및 BIM 간섭 검토</h3>
+      <p class="proj-summary">공종별 통합 모델을 구축해 시공 전 간섭을 검토하고 현장 이슈를 시각화한 산학 과제</p>
+      <dl class="kv">
+        <dt>역할</dt>
+        <dd>BIM 코디네이터 · 간섭 검토 및 리포트 작성</dd>
+      </dl>
+      <ul class="bullets">
+        <li>공종별(건축·구조·MEP) 통합 모델 구축 및 사전 간섭(Clash) 검출</li>
+        <li>주요 시공 이슈 시각화 리포트 제작 및 협업 일정 조율</li>
+      </ul>
+      <div class="tools">
+        <span>Navisworks</span><span>Revit</span><span>AutoCAD</span>
+      </div>
+    </article>
+
+  </div>
+  <p class="note">현재 예시 프로젝트이며, 실제 수행 프로젝트로 순차 업데이트됩니다.</p>
+
+  <footer>© 2026 박진아</footer>
+</div>
+</body>
+</html>
